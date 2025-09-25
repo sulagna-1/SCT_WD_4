@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #1e1e2f;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px;
+      margin: 0;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    .task-input {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    input, button {
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+      font-size: 1rem;
+    }
+
+    input[type="text"] {
+      width: 250px;
+    }
+
+    input[type="datetime-local"] {
+      background: #333;
+      color: white;
+    }
+
+    button {
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      opacity: 0.8;
+    }
+
+    .add-btn { background: #4CAF50; color: white; }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      width: 100%;
+      max-width: 500px;
+    }
+
+    li {
+      background: #333;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .completed {
+      text-decoration: line-through;
+      color: #aaa;
+    }
+
+    .actions button {
+      margin-left: 5px;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 0.9rem;
+    }
+
+    .edit-btn { background: #2196F3; color: white; }
+    .delete-btn { background: #f44336; color: white; }
+    .done-btn { background: #FF9800; color: white; }
+  </style>
+</head>
+<body>
+  <h1>To-Do App</h1>
+
+  <div class="task-input">
+    <input type="text" id="taskInput" placeholder="Enter task...">
+    <input type="datetime-local" id="taskDateTime">
+    <button class="add-btn" onclick="addTask()">Add Task</button>
+  </div>
+
+  <ul id="taskList"></ul>
+
+  <script>
+    function addTask() {
+      let taskText = document.getElementById("taskInput").value;
+      let taskDateTime = document.getElementById("taskDateTime").value;
+      if (taskText === "") {
+        alert("Please enter a task!");
+        return;
+      }
+
+      let li = document.createElement("li");
+      let taskContent = document.createElement("span");
+      taskContent.innerText = taskText + (taskDateTime ? " (" + taskDateTime + ")" : "");
+
+      li.appendChild(taskContent);
+
+      let actions = document.createElement("div");
+      actions.classList.add("actions");
+
+      let doneBtn = document.createElement("button");
+      doneBtn.innerText = "Done";
+      doneBtn.classList.add("done-btn");
+      doneBtn.onclick = () => {
+        taskContent.classList.toggle("completed");
+      };
+
+      let editBtn = document.createElement("button");
+      editBtn.innerText = "Edit";
+      editBtn.classList.add("edit-btn");
+      editBtn.onclick = () => {
+        let newTask = prompt("Edit Task:", taskText);
+        let newDateTime = prompt("Edit Date & Time (YYYY-MM-DD HH:MM):", taskDateTime);
+        if (newTask !== null) {
+          taskText = newTask;
+          taskDateTime = newDateTime;
+          taskContent.innerText = taskText + (taskDateTime ? " (" + taskDateTime + ")" : "");
+        }
+      };
+
+      let deleteBtn = document.createElement("button");
+      deleteBtn.innerText = "Delete";
+      deleteBtn.classList.add("delete-btn");
+      deleteBtn.onclick = () => {
+        li.remove();
+      };
+
+      actions.appendChild(doneBtn);
+      actions.appendChild(editBtn);
+      actions.appendChild(deleteBtn);
+      li.appendChild(actions);
+
+      document.getElementById("taskList").appendChild(li);
+
+      document.getElementById("taskInput").value = "";
+      document.getElementById("taskDateTime").value = "";
+    }
+  </script>
+</body>
+</html>
